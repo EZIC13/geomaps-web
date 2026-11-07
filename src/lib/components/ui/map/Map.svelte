@@ -1,3 +1,18 @@
+<script lang="ts" module>
+	// Moved here from the normal <script> below so IDEs (WebStorm) can resolve the export.
+	/** Map viewport state */
+	export type MapViewport = {
+		/** Center coordinates [longitude, latitude] */
+		center: [number, number];
+		/** Zoom level */
+		zoom: number;
+		/** Bearing (rotation) in degrees */
+		bearing: number;
+		/** Pitch (tilt) in degrees */
+		pitch: number;
+	};
+</script>
+
 <script lang="ts">
 	import { onMount, onDestroy, setContext, untrack } from "svelte";
 	import * as MapLibreGL from "maplibre-gl";
@@ -45,18 +60,6 @@
 	let tailwindTheme: "light" | "dark" = $state("light");
 
 	type MapStyleOption = string | MapLibreGL.StyleSpecification;
-
-	/** Map viewport state */
-	export type MapViewport = {
-		/** Center coordinates [longitude, latitude] */
-		center: [number, number];
-		/** Zoom level */
-		zoom: number;
-		/** Bearing (rotation) in degrees */
-		bearing: number;
-		/** Pitch (tilt) in degrees */
-		pitch: number;
-	};
 
 	interface Props {
 		children?: import("svelte").Snippet;
