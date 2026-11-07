@@ -2,6 +2,7 @@
     import { API_URL } from "$app/env/public"
     import { Map, MapControls, type MapViewport } from "#lib/components/ui/map/index.js";
     import ThemeToggle from "#lib/components/ThemeToggle.svelte";
+    import InfoBox from "#lib/components/InfoBox.svelte";
     import type { Country } from "#lib/models/Country.ts";
 
     const defaultViewport: MapViewport = {
@@ -13,9 +14,6 @@
 
     let viewport: MapViewport = $state(defaultViewport);
     let country: Country | null = $state(null);
-    $inspect(country)
-    const longitudeText = $derived(viewport.center[0].toFixed(3));
-    const latitudeText = $derived(viewport.center[1].toFixed(3));
 
     async function fetchCountryAt(latitude: number, longitude: number, signal: AbortSignal) {
         const response = await fetch(`${API_URL}/countries/at?latitude=${latitude}&longitude=${longitude}`, { signal });
@@ -69,7 +67,7 @@
         </div>
     </Map>
 
-    <p class="bg-background absolute bottom-2 left-2 z-10 rounded p-1 font-mono text-xs">
-        {longitudeText}, {latitudeText}
-    </p>
+    {#if country}
+        <InfoBox {country} {viewport} />
+    {/if}
 </div>
