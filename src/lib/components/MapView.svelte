@@ -1,10 +1,11 @@
 <script lang="ts">
     import { API_URL } from "$app/env/public"
-    import { Map, MapControls, MapMarker, MarkerContent, type MapViewport } from "#lib/components/ui/map/index.js";
+    import { Map, MapControls, type MapViewport } from "#lib/components/ui/map/index.js";
     import ThemeToggle from "#lib/components/ThemeToggle.svelte";
     import InfoBox from "#lib/components/InfoBox.svelte";
     import type { Country } from "#lib/models/Country.ts";
     import MapClick from "./MapClick.svelte";
+    import PinMarker from "./PinMarker.svelte";
 
     const defaultViewport: MapViewport = {
         center: [-74.006, 40.7128], // New York City
@@ -72,14 +73,7 @@
         <MapClick onclick={(lngLat) => (pin = lngLat)} />
 
         {#if pin}
-            <MapMarker
-                longitude={pin.lng}
-                latitude={pin.lat}
-                draggable={false}
-                ondragend={(lngLat) => (pin = lngLat)}
-            >
-                <MarkerContent />
-            </MapMarker>
+            <PinMarker {pin} />
         {/if}
     </Map>
 
