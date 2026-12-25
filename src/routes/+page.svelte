@@ -3,8 +3,8 @@
 </script>
 
 <svelte:head>
-    <title>geo-site-svelte</title>
-    <meta name="description" content="geo-site-svelte" />
+    <title>GeoMaps</title>
+    <meta name="description" content="An interactive globe that can show detailed country information." />
 </svelte:head>
 
 <div>
