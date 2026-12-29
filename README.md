@@ -1,56 +1,40 @@
-# sv
+# geomaps-web
+The frontend for geomaps.dev: an interactive 3D globe. Click anywhere to drop a pin and see more information on your destination!
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+## Features
+- **3D globe** with detailed countries and cities
+- **Drop a pin** by clicking the map. The country under the pin is looked up from the [geomaps API](https://github.com/EZIC13/geomaps-api)
+- **Information box** with the country's name, flag, and the pin's coordinates
+- **Fly to pin**: click the pin to fly the camera back to it
+- **Light / dark mode**
 
-## Creating a project
+## Tech stack
+- `SvelteKit` + `Tailwind CSS`
+- `shadcn-svelte` for UI components
+- `mapcn-svelte` for map components
+- `mode-watcher` for light/dark mode
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Getting started
 
-```sh
-# create a new project
-npx sv create my-app
+### Requirements
+- Node.js
+- A running instance of the [geomaps-api](https://github.com/EZIC13/geomaps-api)
+
+### Setup
+```bash
+npm install
 ```
 
-To recreate this project with the same configuration:
+Create a `.env` file in the project root that points at the API:
 
-```sh
-# recreate this project
-npx sv@1.3.0 create --template minimal --types ts --add tailwindcss="plugins:none" --install npm geomaps-web
+```bash
+API_URL=http://localhost:8080
 ```
 
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+### Run
+```bash
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+## Deployment
+`geomaps-web` is hosted as a static site on AWS Amplify
