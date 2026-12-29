@@ -40,4 +40,4 @@ npm run dev
 `geomaps-web` is hosted as a static site on AWS Amplify
 
 ## Background
-geomaps is a ground-up rebuild of my college capstone, originally a Swift mobile app ([original frontend](https://github.com/EZIC13/capstone-geography), [original backend](https://github.com/EZIC13/capstone-api)).
+geomaps is a ground-up rebuild of my college capstone, originally a Swift mobile app ([original frontend](https://github.com/EZIC13/capstone-geography), [original backend](https://github.com/EZIC13/capstone-api))
